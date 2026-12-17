@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبات الإمارات المجانية | UAE Free Calculators — سيارة، نقل، تنظيف، تأسيس شركة، إيجار</title>
+<meta name="description" content="حاسبات مجانية للإمارات: تكلفة استئجار سيارة شهرياً، النقل، التنظيف العميق، تأسيس شركة، وشيكات الإيجار. Free UAE calculators: monthly car rental, moving, deep cleaning, company setup and rent cheques.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="حاسبات الإمارات المجانية | UAE Free Calculators">
+<meta property="og:description" content="احسب تكلفتك في الإمارات قبل أن تدفع: سيارة، نقل، تنظيف، تأسيس شركة، إيجار.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UAE Free Calculators","inLanguage":["ar","en"],"isAccessibleForFree":true}</script>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#f8fafc;line-height:1.7}
+main{max-width:900px;margin:auto;padding:24px}
+h1{font-size:32px} .card{background:#1e293b;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;margin:10px 0 4px} input,select{width:100%;padding:10px;border-radius:8px;border:0;font-size:16px}
+button{background:#f59e0b;border:0;padding:12px 20px;border-radius:10px;font-size:17px;cursor:pointer;margin-top:12px}
+a.cta{display:inline-block;background:#22c55e;color:#052e16;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:12px}
+.out{font-size:20px;font-weight:700;color:#fbbf24;margin-top:10px}.small{color:#cbd5e1;font-size:14px}
+</style>
+</head>
+<body><main>
+<h1>حاسبات الإمارات المجانية 🇦🇪</h1>
+<p>احسب قبل أن تدفع. أدوات مجانية بالعربية والإنجليزية لحركة الحياة اليومية في الإمارات.</p>
+<p class="small">إفصاح: بعض الروابط روابط إحالة؛ قد نحصل على عمولة من الشركة دون أي تكلفة إضافية عليك. الأسعار تقديرية وليست عروضاً ملزمة.</p>
+
+<section class="card"><h2>🚗 حاسبة استئجار سيارة شهرياً في الإمارات</h2>
+<label>ميزانيتك الشهرية (درهم)</label><input id="carBudget" type="number" value="1500">
+<label>عدد الأشهر</label><input id="carMonths" type="number" value="3">
+<button onclick="car()">احسب</button><div class="out" id="carOut"></div>
+<a class="cta" rel="sponsored noopener" href="https://octane.rent/?promocode=K6VX26U">شاهد السيارات المتاحة واحجز</a></section>
+
+<section class="card"><h2>🏢 حاسبة تأسيس شركة في الإمارات</h2>
+<label>عدد الشركاء</label><input id="bizPartners" type="number" value="1">
+<label>عدد التأشيرات المطلوبة</label><input id="bizVisas" type="number" value="1">
+<button onclick="biz()">احسب تقديراً</button><div class="out" id="bizOut"></div>
+<a class="cta" rel="sponsored noopener" href="https://emiratesbusinesssetup.com/?ref=ASHRAF">ابدأ تأسيس شركتك</a>
+<a class="cta" rel="sponsored noopener" href="https://portal.plusuae.com/auth/register?ref=50e4021cf1fd22296f00cb03">خيار تأسيس آخر</a></section>
+
+<section class="card"><h2>🧹 حاسبة التنظيف العميق للمنزل</h2>
+<label>عدد الغرف</label><input id="cleanRooms" type="number" value="3">
+<button onclick="clean()">احسب تقديراً</button><div class="out" id="cleanOut"></div>
+<a class="cta" rel="sponsored noopener" href="https://clearhome.ae/?ref=CH8DVLMV">احجز تنظيفاً عميقاً</a></section>
+
+<section class="card"><h2>📦 حاسبة نقل الأثاث والانتقال لمنزل جديد</h2>
+<label>حجم المنزل (غرف)</label><input id="moveRooms" type="number" value="2">
+<button onclick="move()">احسب تقديراً</button><div class="out" id="moveOut"></div>
+<a class="cta" rel="sponsored noopener" href="https://www.deliwer.com/move-in?ref=ashraf_muin_saifeddin_ismail">رتّب انتقالك</a></section>
+
+<section class="card"><h2>🏠 حاسبة شيكات الإيجار في دبي والإمارات</h2>
+<label>الإيجار السنوي (درهم)</label><input id="rentYear" type="number" value="60000">
+<label>عدد الشيكات</label><select id="rentCheques"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>12</option></select>
+<button onclick="rent()">احسب</button><div class="out" id="rentOut"></div>
+<p class="small">يشمل تقديراً: تأمين 5% + عمولة مكتب 5% + إيجاري تقريبي. تحقق دائماً من العقد.</p></section>
+
+<p class="small">Free UAE calculators: monthly car rental cost, company setup estimate, deep cleaning, moving and rent cheque calculator. Estimates only; final prices are set by providers.</p>
+</main>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('en-US')+' درهم';
+function car(){let b=+carBudget.value,m=+carMonths.value;carOut.textContent='المجموع التقديري: '+fmt(b*m)+' خلال '+m+' شهر';}
+function biz(){let p=+bizPartners.value,v=+bizVisas.value;let lo=5500+(p-1)*500+v*3500,hi=12000+(p-1)*1000+v*5500;bizOut.textContent='تقدير تقريبي: '+fmt(lo)+' – '+fmt(hi)+' (رخصة + تأشيرات، يختلف حسب النشاط والمنطقة)';}
+function clean(){let r=+cleanRooms.value;cleanOut.textContent='تقدير تقريبي: '+fmt(300+r*150)+' – '+fmt(500+r*250);}
+function move(){let r=+moveRooms.value;moveOut.textContent='تقدير تقريبي: '+fmt(800+r*600)+' – '+fmt(1500+r*1000);}
+function rent(){let y=+rentYear.value,c=+rentCheques.value;rentOut.textContent='كل شيك: '+fmt(y/c)+' | أول دفعة تقريبية مع التأمين والعمولة: '+fmt(y/c+y*0.10+220);}
+</script>
+</body></html>
